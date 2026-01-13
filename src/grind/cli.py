@@ -1,9 +1,40 @@
 import typer
 import datetime
 import pyperclip
+import urllib.parse
+import qrcode
+from pathlib import Path
+import qrcode
+
+
 
 
 app = typer.Typer(help ="A simple CLI application.")
+
+
+def generate_forest_qr(task: str, minutes: int) -> str:
+    shortcut_name = "StartForest"
+
+    payload = f"{minutes} min — {task}"
+
+    url = (
+        "shortcuts://run-shortcut?"
+        + urllib.parse.urlencode(
+            {
+                "name": shortcut_name,
+                "input": "text",
+                "text": payload,
+            }
+        )
+    )
+
+    qr = qrcode.QRCode(border=1)
+    qr.add_data(url)
+    qr.make(fit=True)
+    qr.print_ascii(invert=True)
+
+
+    return qr
 
 
 @app.command()
@@ -98,6 +129,21 @@ Rules:
             except pyperclip.PyperclipException:
              typer.echo("Failed to copy to clipboard. Please ensure you have a clipboard mechanism available.")
       
+
+@app.command()
+def forest() :
+    """Generate a QR code to start a Forest focus session via iOS Shortcuts."""
+    task = typer.prompt("Enter the task to focus on ")
+    minutes = int(typer.prompt("minutes  ", default="25"))
+   
+    qr_path = generate_forest_qr(task, minutes)
+    typer.echo(f"🌱 Forest focus handoff \n Task : {task} \n Duration: {minutes} minutes")
+    typer.echo(f"Scan the QR code with your iPhone to start Forest.{qr_path}")
+    
+
+      
+
+    
 
 if __name__ == "__main__":
     app()
