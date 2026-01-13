@@ -1,0 +1,17 @@
+[project]
+name = "grind"
+version = "0.1.0"
+description = "A simple task runner for students"
+dependencies = [ 
+    "typer"  , "pyperclip"
+]
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["grind*"]
+
+[project.scripts]
+grind = "grind.cli:app"
