@@ -130,17 +130,19 @@ Rules:
              typer.echo("Failed to copy to clipboard. Please ensure you have a clipboard mechanism available.")
       
 
-@app.command()
-def forest() :
-    """Generate a QR code to start a Forest focus session via iOS Shortcuts."""
-    task = typer.prompt("Enter the task to focus on ")
-    minutes = int(typer.prompt("minutes  ", default="25"))
-   
-    qr_path = generate_forest_qr(task, minutes)
-    typer.echo(f"🌱 Forest focus handoff \n Task : {task} \n Duration: {minutes} minutes")
-    typer.echo(f"Scan the QR code with your iPhone to start Forest.{qr_path}")
-    
 
+@app.command()
+def recall() :
+    """generate an active recall session"""    
+    typer.echo( " ACTIVE RECALL SESSION
+
+                • Explain the topic in your own words
+                • Write key formulas from memory
+                • Answer 1–2 questions without notes
+
+                Timebox: 10 minutes
+                Stop when time is up")
+    
       
 
     
