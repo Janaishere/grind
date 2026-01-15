@@ -1,7 +1,0 @@
-Metadata-Version: 2.4
-Name: grind
-Version: 0.1.0
-Summary: A simple task runner for students
-Requires-Dist: typer
-Requires-Dist: pyperclip
-Requires-Dist: qrcode[pil]

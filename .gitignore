@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Packaging / build artifacts
+*.egg-info/
+dist/
+build/
+
+# Virtual env
+.venv/
+
+# Local env / direnv
+.envrc
+
+# OS
+.DS_Store
