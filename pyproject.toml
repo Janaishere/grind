@@ -3,7 +3,7 @@ name = "grind"
 version = "0.1.0"
 description = "A simple task runner for students"
 dependencies = [ 
-    "typer"  , "pyperclip"
+    "typer"  , "pyperclip","qrcode[pil]"
 ]
 [build-system]
 requires = ["setuptools>=42", "wheel"]
